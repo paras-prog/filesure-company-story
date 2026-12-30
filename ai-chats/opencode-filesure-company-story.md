@@ -3,8 +3,9 @@
 - Source: OpenCode session `ses_d3e8c8a71ffeK4PP25rPWolMgm`
 - Session title: AGENTS.md for filesure-company-story
 - Export method: `opencode session export ses_d3e8c8a71ffeK4PP25rPWolMgm`
-- Exported at (UTC): 2026-12-30 17:40:50
-- Conversion note: User and assistant text messages are reproduced verbatim in stored order. No message text has been edited, summarized, or reconstructed. Empty status events, system notices, hidden reasoning, and internal tool payloads are omitted.
+- Exported at (UTC): 2026-12-30 20:05:46
+- Exported conversation messages: 52 (15 user, 37 assistant)
+- Conversion note: Every stored user message and assistant visible-text response is reproduced verbatim in stored order. No message text has been edited, summarized, shortened, or reconstructed. Empty status events, system notices, hidden reasoning, internal tool payloads, and assistant entries with no text response are not conversation messages and are omitted.
 - Scope note: This file covers only the recorded OpenCode session. It is not a transcript of any ChatGPT or other AI conversation.
 
 ---
@@ -2911,5 +2912,140 @@ I’ll implement the source JSON download and navigation first, then documentati
 ## Assistant
 
 The application, documentation, and deployment configuration are in place. Next I’ll export the actual OpenCode session through its official export command and convert the stored user and assistant messages mechanically into Markdown.
+
+---
+
+## Assistant
+
+The transcript is exported and the privacy scan found one local project path in a user prompt; I’ll flag that for your review and not publish anything. I’m running the full verification suite now, including an independent check that the raw download text matches `filings.json` exactly.
+
+---
+
+## Assistant
+
+## Phase 7 complete
+
+Phase 7 is implemented and verified. Phases 1–6 data logic and financial behavior were not changed. No GitHub repository was initialized or published, and nothing was deployed to Vercel.
+
+### Important implementation decisions
+
+- **JSON download contains the original source file, not processed data.**
+  - `src/lib/sourceDatasetDownload.ts` imports `filings.json` using Vite’s `?raw` import, which preserves the original text instead of re-serializing it.
+  - The button downloads `filings.json` unchanged with all 19 source records, including both S1081 entries and the original S1239 values.
+  - The UI explicitly labels it as the original source dataset.
+  - Independent Vite transform verification confirmed the imported text exactly matches the root file: **3,164 characters, exact match**.
+- **Navigation uses section wrappers without modifying Phase 1–6 components.**
+  - `SectionNav` provides in-page links and a skip link; `App.tsx` wraps existing sections with anchor targets and scroll offsets for the sticky header.
+- **Transcript export is authentic and mechanical.**
+  - Exported from the official OpenCode session command.
+  - `ai-chats/opencode-filesure-company-story.md` contains **13 user messages and 34 assistant text messages** captured at export time.
+  - Every exported message appears verbatim; no message text was rewritten, summarized, or fabricated.
+  - System notices, internal reasoning, tool payloads, and empty control events are omitted as documented.
+  - It explicitly does **not** claim to cover ChatGPT or other AI conversations.
+
+### Files created
+
+- `src/lib/sourceDatasetDownload.ts`
+- `src/lib/sourceDatasetDownload.test.ts`
+- `src/components/dataset/JsonDownloadCard.tsx`
+- `src/components/layout/SectionNav.tsx`
+- `README.md`
+- `vercel.json`
+- `docs/DEMO_SCRIPT.md`
+- `docs/SUBMISSION_CHECKLIST.md`
+- `ai-chats/opencode-filesure-company-story.md`
+- `ai-chats/README.md`
+
+### Files modified
+
+- `src/App.tsx` — skip link, section navigation, section anchors, download card placement
+- `index.html` — page meta description
+- `.gitignore` — added `.env`, `.env.*`, `.vercel`, and `*.log` exclusions
+- `AGENTS.md` — documented Phase 7 conventions and manual publication boundaries
+
+### Verification results
+
+| Check | Result |
+|---|---|
+| `npm.cmd run typecheck` | Passed |
+| `npm.cmd run test` | **13 test files / 68 tests passed** |
+| `npm.cmd run build` | Passed |
+| `vercel.json` parsing | Valid |
+| Original download content check | Exact match with `filings.json` (3,164 chars) |
+| Transcript verbatim verification | 47 / 47 exported messages present, 0 missing |
+| Secret-like filename scan | No `.env`, key, secret, or credential files found |
+| `filings.json` SHA-256 | `BA2E47F2F4185975D3F34483F1397BAF8E0A6DB06C57D84D1BADDD862DADFF1C` — unchanged |
+
+**Build warning:** the existing non-blocking Vite chunk-size advisory remains because Recharts is in the main bundle. Current main JS is **723.83 kB** (207.94 kB gzip), above the 500 kB advisory threshold. The build succeeds.
+
+### Privacy note before publication
+
+The exported transcript contains at least one local project path in an early user prompt:
+
+`C:\Users\Lenovo\OneDrive\Desktop\filesure-company-story`
+
+Nothing has been published. Review the transcript before making anything public.
+
+---
+
+## Remaining manual tasks
+
+1. **Review `ai-chats/` for privacy** before publishing.
+2. **Refresh the OpenCode transcript after this final response** if the final assistant completion message must be included. It was exported before this report was generated.
+3. **Export any ChatGPT or other AI conversations separately** from their original platforms if required; do not reconstruct them manually.
+4. **Verify the download manually in the browser** by clicking “Download source JSON” and confirming the downloaded file matches the original 19-record dataset.
+5. **GitHub publication — manual and requires explicit approval**
+   - Initialize Git locally
+   - Review staged files with `git status`
+   - Commit
+   - Create a public GitHub repository
+   - Add remote and push
+   - Confirm `node_modules`, `dist`, `.vercel`, and `.env` files are excluded
+6. **Vercel deployment — manual and requires explicit approval**
+   - Import the GitHub repository or link the project with Vercel CLI
+   - Keep the Vite preset, `npm run build`, and `dist` output
+   - Deploy and verify a preview first
+   - Promote to production only after approval
+7. **Record the 5–10 minute demonstration** using `docs/DEMO_SCRIPT.md`, including dashboard, charts, timeline interactions, data-quality explanations, download, and limitations.
+8. **Complete final submission checks** using `docs/SUBMISSION_CHECKLIST.md`.
+
+No Phase 7 publishing or deployment actions were taken.
+
+---
+
+## User
+
+do you provide a shareable link for the conversation i have with you?
+
+---
+
+## Assistant
+
+No — I cannot generate a public shareable link for this conversation. OpenCode’s installed CLI and current documentation provide session **export/import**, but no built-in public share-link command.
+
+What is available:
+
+- **Local Markdown transcript:** `ai-chats/opencode-filesure-company-story.md`
+- **Local official OpenCode JSON export:** via `opencode.cmd session export <session-id>`
+- **Refresh needed:** the Markdown transcript was exported before the latest messages, so it should be refreshed if you want the most recent turns included.
+
+To create a shareable link, you would need to review the transcript for privacy and then upload it yourself to a service such as GitHub Gist, Google Drive, or another host. I will not publish or upload it without your explicit approval.
+
+---
+
+## User
+
+Refresh the complete conversation export for this FileSure Company Story project.
+
+Requirements:
+1. Export the full OpenCode conversation, including every user message and assistant response, from the beginning of the project through the latest message.
+2. Do not summarize, rewrite, shorten, or omit any conversation messages.
+3. Preserve the original message order and wording.
+4. Include all seven project phases and the discussions, corrections, decisions, and testing.
+5. Replace the existing file `ai-chats/opencode-filesure-company-story.md` with the refreshed Markdown export.
+6. Verify that the exported file contains my full prompts and the assistant's complete responses.
+7. Report the export location and any messages that could not be included.
+
+Use the official OpenCode session export functionality if possible. Do not publish or upload the conversation anywhere. 
 
 ---
